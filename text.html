@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Chat Pro</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+        font-family: "Inter", sans-serif;
+        color: #eaeaea;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Glass effect */
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        height: 100vh;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Chat box */
+      .chat-box {
+        height: 70vh;
+        overflow-y: auto;
+      }
+
+      /* Messages */
+      .msg {
+        padding: 10px 14px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        max-width: 65%;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .sent {
+        background: linear-gradient(135deg, #4f8ef7, #3a7de8);
+        margin-left: auto;
+        color: white;
+      }
+
+      .received {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* Input */
+      .chat-input {
+        border-radius: 50px;
+        padding: 5px;
+      }
+
+      /* Button glow */
+      .btn-glow {
+        background: #4f8ef7;
+        border: none;
+        box-shadow: 0 0 10px rgba(79, 142, 247, 0.5);
+      }
+
+      .btn-glow:hover {
+        transform: scale(1.05);
+      }
+
+      /* Animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <div class="col-md-3 sidebar glass p-3">
+          <h5 class="fw-bold">⚡ LocalChat</h5>
+
+          <!-- IP -->
+          <div class="mt-3 p-3 glass rounded">
+            <small class="text-secondary">Your IP</small>
+            <div class="text-info fw-semibold">192.168.1.5</div>
+          </div>
+
+          <!-- Connect -->
+          <div class="mt-4">
+            <label class="form-label">Connect to Peer</label>
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control bg-dark text-light border-0"
+                placeholder="Enter IP"
+              />
+              <button class="btn btn-glow">Connect</button>
+            </div>
+            <div class="mt-2 text-danger">Not Connected</div>
+          </div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="col-md-9 d-flex flex-column">
+          <!-- Topbar -->
+          <div
+            class="glass p-3 d-flex justify-content-between align-items-center"
+          >
+            <h6 class="mb-0">Chat Room</h6>
+            <span class="badge bg-success">Online</span>
+          </div>
+
+          <!-- Chat -->
+          <div class="chat-box p-3">
+            <div class="msg received">Hello 👋</div>
+
+            <div class="msg sent">Hey! This UI looks modern 😎</div>
+          </div>
+
+          <!-- Input -->
+          <div class="p-3">
+            <div class="input-group chat-input glass">
+              <input
+                type="text"
+                class="form-control bg-transparent text-light border-0"
+                placeholder="Type message..."
+              />
+              <button class="btn btn-glow rounded-circle px-3">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
